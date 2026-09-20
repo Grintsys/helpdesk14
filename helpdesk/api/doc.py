@@ -3,10 +3,10 @@ from frappe import _
 from frappe.desk.form.assign_to import set_status
 from frappe.model import no_value_fields
 from frappe.model.document import get_controller
-from frappe.utils.caching import redis_cache
 from pypika import Criterion
 
 from helpdesk.api.dashboard import COUNT_NAME
+from helpdesk.field_visibility import get_hidden_ticket_fields
 from helpdesk.utils import (
     call_log_default_columns,
     check_permissions,
@@ -113,11 +113,18 @@ def get_list_data(
         rows.append(group_by_field)
 
     rows.append("name") if "name" not in rows else rows
+    hidden_fields = set()
     if doctype == "HD Ticket":
+        hidden_fields = get_hidden_ticket_fields()
         rows.append("_seen") if "_seen" not in rows else rows
         # the SLA columns can't tell fulfilled from due without these, and no saved view lists them
         for field in SLA_ROW_FIELDS:
             rows.append(field) if field not in rows else rows
+        rows = [r for r in rows if r not in hidden_fields]
+        columns = [c for c in columns if c.get("key") not in hidden_fields]
+        if group_by_field in hidden_fields:
+            # every ticket would land outside every group, so show a plain list
+            group_by_field = view_type = None
     data = (
         frappe.get_list(
             doctype,
@@ -142,7 +149,7 @@ def get_list_data(
             "options": field.options,
         }
         for field in fields
-        if field.label and field.fieldname
+        if field.label and field.fieldname and field.fieldname not in hidden_fields
     ]
 
     std_fields = [
@@ -160,6 +167,8 @@ def get_list_data(
     ]
 
     for field in std_fields:
+        if field["value"] in hidden_fields:
+            continue
         if field.get("value") not in rows:
             rows.append(field.get("value"))
         if field not in fields:
@@ -244,7 +253,6 @@ def get_list_data(
 
 
 @frappe.whitelist()
-@redis_cache()
 def get_filterable_fields(
     doctype: str,
     show_customer_portal_fields: bool = False,
@@ -389,6 +397,9 @@ def get_filterable_fields(
     for field in standard_fields:
         if field.get("fieldname") not in [r.get("fieldname") for r in res]:
             res.append(field)
+    if doctype == "HD Ticket":
+        hidden_fields = get_hidden_ticket_fields()
+        res = [f for f in res if f["fieldname"] not in hidden_fields]
     return res
 
 
@@ -407,6 +418,10 @@ def sort_options(doctype: str, show_customer_portal_fields: bool = False):
 
     if show_customer_portal_fields:
         fields = get_customer_portal_fields(doctype, fields)
+
+    if doctype == "HD Ticket":
+        hidden_fields = get_hidden_ticket_fields()
+        fields = [f for f in fields if f["value"] not in hidden_fields]
 
     standard_fields = [
         {"label": "Name", "value": "name"},
@@ -459,6 +474,10 @@ def get_quick_filters(doctype: str, show_customer_portal_fields: bool = False):
     if doctype != "HD Ticket":
         return quick_filters
 
+    # a hidden field must not offer its label and options here either
+    hidden_fields = get_hidden_ticket_fields()
+    quick_filters = [f for f in quick_filters if f["name"] not in hidden_fields]
+
     _list = get_controller(doctype)
     if hasattr(_list, "filter_standard_fields") and show_customer_portal_fields:
         # to filter out more fields from customer remember to update customer_not_allowed_fields in hd_ticket.py
@@ -484,11 +503,13 @@ def get_customer_portal_fields(doctype, fields):
 
 
 def get_visible_custom_fields():
-    return frappe.db.get_all(
+    rows = frappe.db.get_all(
         "HD Ticket Template Field",
-        {"parent": "Default", "hide_from_customer": 0},
-        pluck="fieldname",
+        {"parent": "Default"},
+        ["fieldname", "visible_to"],
     )
+    # NULL visible_to would fail an SQL != 'Agents', so filter in Python
+    return [row.fieldname for row in rows if row.visible_to != "Agents"]
 
 
 def default_view_exists(doctype):
