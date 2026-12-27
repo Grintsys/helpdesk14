@@ -1,0 +1,294 @@
+About,Acerca de
+Access denied,Acceso denegado
+Action,Acción
+"Action to perform when clicking the button. The doc will be available as `this`","Acción a ejecutar al hacer clic en el botón. El documento estará disponible como `this`"
+Add Weekly Holidays,Agregar días festivos semanales
+Add to Holidays,Agregar a días festivos
+Agent,Agente
+Agent Configuration,Configuración de Agentes
+Agent Group,Grupo de Agentes
+Agent Name,Nombre del Agente
+Allow Resetting SLA,Permitir restablecer SLA
+Apply SLA for Resolution Time,Aplicar SLA al tiempo de resolución
+Archived,Archivado
+Article,Artículo
+Assign to,Asignar a
+Assignment,Asignación
+Assignment Conditions,Condiciones de asignación
+Assignment Rule,Regla de asignación
+Assignment Rule for HD Team {0} does not exist,La regla de asignación para el equipo {0} no existe
+Assignment Rules,Reglas de asignación
+"At-least one of priority, team and ticket type is required","Se requiere al menos una prioridad, equipo o tipo de ticket"
+Attachment,Archivo adjunto
+Author,Autor
+Automation,Automatización
+Average Response Time,Tiempo promedio de respuesta
+Base Support Rotation,Rotación base de soporte
+Base URL,URL base
+Branding,Identidad visual
+Button,Botón
+Can not send email. No sender email set up!,No se puede enviar el correo. No hay una cuenta de correo remitente configurada.
+Category,Categoría
+Channels,Canales
+Clear Table,Limpiar tabla
+Closed,Cerrado
+Closed or rated tickets cannot be updated by non-agents,Los tickets cerrados o calificados no pueden ser modificados por usuarios que no sean agentes
+Color,Color
+Comment,Comentario
+Commented By,Comentado por
+Condition,Condición
+Contact,Contacto
+Contact HTML,HTML de contacto
+Contacts,Contactos
+Content,Contenido
+Content Type,Tipo de contenido
+Criterion,Criterio
+Customer,Cliente
+Customer Feedback,Comentarios del cliente
+Customer Name,Nombre del cliente
+Date,Fecha
+Default Priority,Prioridad predeterminada
+Default SLA,SLA predeterminado
+Default priority,Prioridad predeterminada
+Default template can not be deleted,La plantilla predeterminada no se puede eliminar
+Default ticket type,Tipo de ticket predeterminado
+Description,Descripción
+Details,Detalles
+Do not apply filters and restrictions to agents of this team,No aplicar filtros ni restricciones a los agentes de este equipo
+Do not restrict tickets without a Team,No restringir tickets sin equipo asignado
+Domain,Dominio
+Draft,Borrador
+Email,Correo electrónico
+Email Account,Cuenta de correo electrónico
+Enabled,Habilitado
+End Date,Fecha de fin
+End Time,Hora de fin
+Escalation rule already exists for this criteria,Ya existe una regla de escalamiento para este criterio
+External link,Enlace externo
+Failed,Fallido
+Feedback,Retroalimentación
+Feedback (Extra),Retroalimentación (Adicional)
+Feedback (Option),Retroalimentación (Opción)
+Feedback (Text),Retroalimentación (Texto)
+Field (fieldname),Campo (fieldname)
+Field Name,Nombre del campo
+Field `{0}` does not exist in Ticket,El campo `{0}` no existe en el Ticket
+Fields,Campos
+Filter Type,Tipo de filtro
+Filters,Filtros
+First Responded On,Primera respuesta en
+First Response Due,Primera respuesta pendiente
+First Response Time,Tiempo de primera respuesta
+First Response Time for Tickets,Tiempo de primera respuesta de tickets
+Friday,Viernes
+From,Desde
+From Date,Fecha de inicio
+Fulfilled,Cumplido
+General Settings,Configuración General
+Global,Global
+Groups,Grupos
+HD Action,Acción de Helpdesk
+HD Agent,Agente de Helpdesk
+HD Article,Artículo de Helpdesk
+HD Article Category,Categoría de Artículo
+HD Article Feedback,Valoración de Artículo
+HD Article Item,Elemento de Artículo
+HD Article Sub Category Item,Subcategoría de Artículo
+HD Canned Response,Respuesta Predefinida
+HD Customer,Cliente de Helpdesk
+HD Desk Account Request,Solicitud de Cuenta Desk
+HD Escalation Rule,Regla de Escalamiento
+HD Holiday,Día Festivo
+HD Notification,Notificación de Helpdesk
+HD Organization,Organización
+HD Organization Contact Item,Contacto de Organización
+HD Pause Service Level Agreement On Status,Pausar SLA por Estado
+HD Portal Signup Request,Solicitud de Registro en Portal
+HD Preset Filter,Filtro Predefinido
+HD Preset Filter Item,Elemento de Filtro Predefinido
+HD Service Day,Día de Servicio
+HD Service Holiday List,Lista de Días Festivos
+HD Service Level Agreement,Acuerdo de Nivel de Servicio (SLA)
+HD Service Level Agreement Fulfilled On Status,SLA Cumplido por Estado
+HD Service Level Priority,Prioridad de Nivel de Servicio
+HD Settings,Configuración de Helpdesk
+HD Support Search Source,Fuente de Búsqueda de Soporte
+HD Team,Equipo de Soporte
+HD Team Item,Elemento de Equipo
+HD Team Member,Miembro del Equipo
+HD Ticket,Ticket de Soporte
+HD Ticket Activity,Actividad del Ticket
+HD Ticket Comment,Comentario del Ticket
+HD Ticket Feedback Option,Opción de Valoración del Ticket
+HD Ticket Priority,Prioridad de Ticket
+HD Ticket Template,Plantilla de Ticket
+HD Ticket Template Field,Campo de Plantilla de Ticket
+HD Ticket Type,Tipo de Ticket
+HelpDesk,Mesa de Ayuda
+Helpdesk,Mesa de Ayuda
+Helpdesk Configuration,Configuración de Mesa de Ayuda
+"<span class=""h4"">Helpdesk Configuration<br></span>","<span class=""h4"">Configuración de Mesa de Ayuda<br></span>"
+Helpdesk Reports,Reportes de Mesa de Ayuda
+Helpful,Útil
+Hide condition,Condición para ocultar
+Hide from customer,Ocultar al cliente
+Holiday List,Lista de días festivos
+Holiday List Name,Nombre de la lista de días festivos
+Holidays,Días festivos
+IP Address,Dirección IP
+Icon,Ícono
+Ignore Restrictions,Ignorar restricciones
+Image,Imagen
+Images,Imágenes
+Index,Índice
+Instantly send e-mail,Enviar correo inmediatamente
+Integer value,Valor entero
+Is Active,Está activo
+Is Group,Es grupo
+Is name setup skipped,Configuración de nombre omitida
+Is pinned,Fijado
+Is setup complete,Configuración completada
+Knowledge Base,Base de conocimiento
+Label,Etiqueta
+Left,Izquierda
+Link,Enlace
+Link Options,Opciones de enlace
+Logo,Logotipo
+"Lower the Integer value, higher is the priority of the issue","Cuanto menor sea el valor entero, mayor será la prioridad del ticket"
+Mention,Mención
+Message,Mensaje
+Misc,Varios
+Monday,Lunes
+Name,Nombre
+Not Helpful,No útil
+Not Specified,No especificado
+Notification Settings,Configuración de notificaciones
+Old Parent,Padre anterior
+On Hold Since,En espera desde
+On click (Javascript),Al hacer clic (Javascript)
+Open,Abierto
+Opening Date,Fecha de apertura
+Opening Time,Hora de apertura
+Parent Category,Categoría principal
+Paused,Pausado
+Please select weekly off day,Por favor selecciona el día de descanso semanal
+Post Description Key,Clave de descripción de publicación
+Post Route Key List,Lista de claves de ruta de publicación
+Post Route String,Cadena de ruta de publicación
+Post Title Key,Clave de título de publicación
+Prefer knowledge base,Preferir base de conocimiento
+Priorities,Prioridades
+Priority,Prioridad
+Priority {0} has been repeated.,La prioridad {0} está repetida.
+Published,Publicado
+Published On,Publicado el
+Query Options,Opciones de consulta
+Query Route String,Cadena de ruta de consulta
+Raised By (Email),Creado por (Correo)
+Rating,Calificación
+Rating must be between 0.2 and 1.0,La calificación debe estar entre 0.2 y 1.0
+Rating {0} is not allowed,La calificación {0} no está permitida
+Reaction,Reacción
+Read,Leído
+Reference,Referencia
+Reference Ticket,Ticket de referencia
+References,Referencias
+Replied,Respondido
+Request Key,Clave de solicitud
+Required,Obligatorio
+Resolution By,Resolver antes de
+Resolution Date,Fecha de resolución
+Resolution Details,Detalles de resolución
+Resolution Due,Resolución pendiente
+Resolution Time,Tiempo de resolución
+Resolved,Resuelto
+Response By,Responder antes de
+Response Details,Detalles de respuesta
+Response Options,Opciones de respuesta
+Response Result Key Path,Ruta de clave de resultado de respuesta
+Response and Resolution,Respuesta y resolución
+Restrict tickets by Team,Restringir tickets por equipo
+Result Preview Field,Campo de vista previa del resultado
+Result Route Field,Campo de ruta del resultado
+Result Title Field,Campo de título del resultado
+Right,Derecha
+SLA Creation,Creación de SLA
+SLA Details,Detalles de SLA
+SLA Fulfilled On,SLA cumplido en
+SLA Paused On,SLA pausado en
+SLA Status,Estado de SLA
+Saturday,Sábado
+Search Term Param Name,Nombre del parámetro de búsqueda
+Select a Default Priority.,Selecciona una prioridad predeterminada.
+Service Level Name,Nombre del nivel de servicio
+Set Response Time for Priority {0} in row {1}.,Establece el tiempo de respuesta para la prioridad {0} en la fila {1}.
+Settings,Configuración
+Setup,Configuración inicial
+"Simple Python Expression, Example: doc.status == 'Open' and doc.ticket_type == 'Bug'","Expresión simple en Python, ejemplo: doc.status == 'Open' and doc.ticket_type == 'Bug'"
+Skip e-mail workflow,Omitir flujo de correo electrónico
+Source DocType,DocType de origen
+Source Name,Nombre de origen
+Source Type,Tipo de origen
+Start Date,Fecha de inicio
+Start Time,Hora de inicio
+Status,Estado
+Status Details,Detalles del estado
+Sub Category,Subcategoría
+Subject,Asunto
+Suggest Articles in New TIcket Page,Sugerir artículos en la página de nuevo ticket
+Sunday,Domingo
+Support Hour Distribution,Distribución de horas de soporte
+Support Policy,Política de Soporte (SLA)
+Suppress default email toast,Ocultar aviso predeterminado de correo
+System,Sistema
+System types can not be deleted,Los tipos del sistema no se pueden eliminar
+Team,Equipo
+Team Restrictions,Restricciones por equipo
+Template,Plantilla
+Template Name,Nombre de plantilla
+Template not found,Plantilla no encontrada
+The Default HD Service Level Agreement cannot be deleted,El Acuerdo de Nivel de Servicio predeterminado no se puede eliminar
+The holiday on {0} is not between From Date and To Date,El día festivo del {0} no está entre la fecha de inicio y la fecha de fin
+This doctype will be deprecated in the future,Este DocType quedará obsoleto en el futuro
+Thursday,Jueves
+Ticket Analytics,Analítica de Tickets
+Ticket Configuration,Configuración de Tickets
+Ticket Priority,Prioridad de Ticket
+Ticket Split From,Ticket dividido desde
+Ticket Summary,Resumen de Tickets
+Ticket Type,Tipo de Ticket
+Ticket must be resolved with a feedback,El ticket debe resolverse con una retroalimentación
+Ticket not found,Ticket no encontrado
+Ticket type,Tipo de ticket
+Ticket type is mandatory,El tipo de ticket es obligatorio
+Title,Título
+Title Slug,Slug del título
+To,Hasta
+To Date,Fecha de fin
+To Date cannot be before From Date,La fecha de fin no puede ser anterior a la fecha de inicio
+Toasts,Notificaciones emergentes
+Total,Total
+Total Hold Time,Tiempo total en espera
+Total Holidays,Total de días festivos
+Total Ticket,Total de tickets
+Track SLA,Dar seguimiento al SLA
+Tuesday,Martes
+Type,Tipo
+URL/Method,URL/Método
+User,Usuario
+User Resolution Time,Tiempo de resolución del usuario
+Users,Usuarios
+Valid From,Válido desde
+Value,Valor
+Via Customer Portal,Desde el portal de clientes
+Views,Vistas
+Visit Helpdesk,Ir a Mesa de Ayuda
+"<span class=""h3"" style=""""><a href=""/helpdesk"">Visit Helpdesk</a></span>","<span class=""h3"" style=""""><a href=""/helpdesk"">Ir a Mesa de Ayuda</a></span>"
+Wednesday,Miércoles
+Weekly Off,Día libre semanal
+Workday,Día laboral
+Workday {0} has been repeated.,El día laboral {0} está repetido.
+Workflow,Flujo de trabajo
+Working Hours,Horario laboral
+You are not allowed to access {0},No tienes permiso para acceder a {0}
+You are not permitted to add a comment,No tienes permiso para agregar un comentario
