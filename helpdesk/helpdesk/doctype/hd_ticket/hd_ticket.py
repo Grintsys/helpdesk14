@@ -291,7 +291,7 @@ class HDTicket(Document):
 		Removes the assignment if the agent is not in the team.
 		Should be called inside on_update
 		"""
-		if self.has_value_changed("agent_group") and self.status == "Open":
+		if self.agent_group and self.has_value_changed("agent_group") and self.status == "Open":
 			current_assigned_agent_doc = self.get_assigned_agent()
 			if (
 				current_assigned_agent_doc
