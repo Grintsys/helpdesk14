@@ -6,12 +6,15 @@ from helpdesk.api.public_portal import STATUS_LABELS_ES, get_ticket_tracking_tok
 SUPPORT_SENDER_EMAIL = "soporte@grintsys.com"
 
 
-def _get_tracking_url(ticket_doc) -> str:
+def get_ticket_tracking_url(ticket_doc) -> str:
 	token = get_ticket_tracking_token(ticket_doc)
 	base_url = (frappe.utils.get_url() or "https://leaf.grintsys.com").rstrip("/")
 	if base_url.startswith("http://leaf.grintsys.com"):
 		base_url = base_url.replace("http://", "https://", 1)
 	return f"{base_url}/soporte?ticket={ticket_doc.name}&token={token}"
+
+
+_get_tracking_url = get_ticket_tracking_url
 
 
 def _can_notify_recipient(email: str) -> bool:
@@ -74,6 +77,8 @@ def on_ticket_after_insert(doc, method=None):
 		return
 	if doc.flags.get("skip_auto_reply"):
 		return
+	if frappe.db.exists("Notification", {"document_type": "HD Ticket", "event": "New", "enabled": 1}):
+		return
 	recipient = (doc.raised_by or "").strip().lower()
 	if not _can_notify_recipient(recipient):
 		return
@@ -105,6 +110,8 @@ def on_ticket_after_insert(doc, method=None):
 def on_ticket_on_update(doc, method=None):
 	"""Notify client automatically when ticket status changes to Resolved or Closed."""
 	if frappe.flags.in_test or frappe.flags.in_install or frappe.flags.in_migrate:
+		return
+	if frappe.db.exists("Notification", {"document_type": "HD Ticket", "event": "Value Change", "enabled": 1}):
 		return
 	prev = doc.get_doc_before_save()
 	if not prev or prev.status == doc.status:

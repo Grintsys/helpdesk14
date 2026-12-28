@@ -17,6 +17,12 @@ website_route_rules = [
 	},
 ]
 
+jinja = {
+	"methods": [
+		"helpdesk.helpdesk.hooks.ticket_automation.get_ticket_tracking_url",
+	]
+}
+
 doc_events = {
 	"Contact": {
 		"before_insert": "helpdesk.helpdesk.hooks.contact.before_insert",

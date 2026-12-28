@@ -1,6 +1,6 @@
 {
 	"charts": [],
-	"content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h3\\\" style=\\\"\\\">Mesa de Ayuda GRINTSYS</span>\",\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tickets de Soporte\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Respuestas Predefinidas\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Base de Conocimiento\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Portal Público de Soporte\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Configuración de Mesa de Ayuda<br></span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Ticket Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Agent Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Helpdesk Reports\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Automation\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Channels\",\"col\":4}}]",
+	"content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h3\\\" style=\\\"\\\">HelpDesk GRINTSYS</span>\",\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tickets de Soporte\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Respuestas Predefinidas\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Base de Conocimiento\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Portal Público de Soporte\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Configuración de HelpDesk<br></span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Ticket Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Agent Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Helpdesk Reports\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Automation\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Channels\",\"col\":4}}]",
 	"creation": "2022-09-17 11:48:26.825712",
 	"docstatus": 0,
 	"doctype": "Workspace",
@@ -42,9 +42,19 @@
 			"hidden": 0,
 			"is_query_report": 0,
 			"label": "Automation",
-			"link_count": 2,
+			"link_count": 3,
 			"onboard": 0,
 			"type": "Card Break"
+		},
+		{
+			"hidden": 0,
+			"is_query_report": 0,
+			"label": "Notificaciones de Eventos",
+			"link_count": 0,
+			"link_to": "Notification",
+			"link_type": "DocType",
+			"onboard": 0,
+			"type": "Link"
 		},
 		{
 			"hidden": 0,
@@ -88,7 +98,7 @@
 			"hidden": 0,
 			"is_query_report": 0,
 			"label": "Ticket Configuration",
-			"link_count": 4,
+			"link_count": 5,
 			"onboard": 0,
 			"type": "Card Break"
 		},
@@ -98,6 +108,16 @@
 			"label": "Tickets de Soporte",
 			"link_count": 0,
 			"link_to": "HD Ticket",
+			"link_type": "DocType",
+			"onboard": 0,
+			"type": "Link"
+		},
+		{
+			"hidden": 0,
+			"is_query_report": 0,
+			"label": "Numeración de Tickets (Series)",
+			"link_count": 0,
+			"link_to": "Document Naming Settings",
 			"link_type": "DocType",
 			"onboard": 0,
 			"type": "Link"

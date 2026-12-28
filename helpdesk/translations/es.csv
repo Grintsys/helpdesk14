@@ -124,11 +124,11 @@ HD Ticket Priority,Prioridad de Ticket
 HD Ticket Template,Plantilla de Ticket
 HD Ticket Template Field,Campo de Plantilla de Ticket
 HD Ticket Type,Tipo de Ticket
-HelpDesk,Mesa de Ayuda
-Helpdesk,Mesa de Ayuda
-Helpdesk Configuration,Configuración de Mesa de Ayuda
-"<span class=""h4"">Helpdesk Configuration<br></span>","<span class=""h4"">Configuración de Mesa de Ayuda<br></span>"
-Helpdesk Reports,Reportes de Mesa de Ayuda
+HelpDesk,HelpDesk
+Helpdesk,HelpDesk
+Helpdesk Configuration,Configuración de HelpDesk
+"<span class=""h4"">Helpdesk Configuration<br></span>","<span class=""h4"">Configuración de HelpDesk<br></span>"
+Helpdesk Reports,Reportes de HelpDesk
 Helpful,Útil
 Hide condition,Condición para ocultar
 Hide from customer,Ocultar al cliente
@@ -282,8 +282,8 @@ Valid From,Válido desde
 Value,Valor
 Via Customer Portal,Desde el portal de clientes
 Views,Vistas
-Visit Helpdesk,Ir a Mesa de Ayuda
-"<span class=""h3"" style=""""><a href=""/helpdesk"">Visit Helpdesk</a></span>","<span class=""h3"" style=""""><a href=""/helpdesk"">Ir a Mesa de Ayuda</a></span>"
+Visit Helpdesk,Ir a HelpDesk
+"<span class=""h3"" style=""""><a href=""/helpdesk"">Visit Helpdesk</a></span>","<span class=""h3"" style=""""><a href=""/helpdesk"">Ir a HelpDesk</a></span>"
 Wednesday,Miércoles
 Weekly Off,Día libre semanal
 Workday,Día laboral

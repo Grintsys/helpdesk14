@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_import": 1,
- "autoname": "autoincrement",
+ "autoname": "naming_series:",
  "creation": "2022-03-02 03:10:19.254460",
  "doctype": "DocType",
  "document_type": "Setup",
@@ -9,6 +9,7 @@
  "engine": "InnoDB",
  "field_order": [
   "subject_section",
+  "naming_series",
   "subject",
   "raised_by",
   "status",
@@ -61,6 +62,16 @@
    "fieldname": "subject_section",
    "fieldtype": "Section Break",
    "options": "fa fa-flag"
+  },
+  {
+   "default": "YY-MM-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "YY-MM-.#####",
+   "print_hide": 1,
+   "set_only_once": 1
   },
   {
    "bold": 1,
