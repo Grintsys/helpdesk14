@@ -62,7 +62,6 @@ def _send_auto_email(recipient: str, subject: str, html_body: str, ticket_name: 
 			message=html_body,
 			reference_doctype="HD Ticket",
 			reference_name=str(ticket_name),
-			add_communication=False,
 			delayed=False,
 		)
 	except Exception:
