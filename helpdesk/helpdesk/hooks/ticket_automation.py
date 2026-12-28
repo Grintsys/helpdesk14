@@ -74,9 +74,21 @@ def _send_auto_email(recipient: str, subject: str, html_body: str, ticket_name: 
 
 
 def on_ticket_after_insert(doc, method=None):
-	"""Send automatic acknowledgement email when a new HD Ticket is created (via portal or email)."""
+	"""Enqueue AI pre-classification and send automatic acknowledgement email when a new HD Ticket is created."""
 	if frappe.flags.in_test or frappe.flags.in_install or frappe.flags.in_migrate:
 		return
+
+	# Always enqueue background AI pre-classification (Customer fuzzy match + service/weight suggestion)
+	try:
+		frappe.enqueue(
+			"helpdesk.helpdesk.hooks.ai_classifier.classify_ticket_job",
+			ticket_name=str(doc.name),
+			queue="short",
+			enqueue_after_commit=True,
+		)
+	except Exception:
+		frappe.log_error(title="HelpDesk AI Enqueue Warning", message=frappe.get_traceback())
+
 	if doc.flags.get("skip_auto_reply"):
 		return
 	if frappe.db.exists("Notification", {"document_type": "HD Ticket", "event": "New", "enabled": 1}):
