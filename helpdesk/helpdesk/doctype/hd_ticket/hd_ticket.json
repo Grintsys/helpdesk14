@@ -64,12 +64,12 @@
    "options": "fa fa-flag"
   },
   {
-   "default": "YY-MM-.#####",
+   "default": ".YY.-.MM.-.#####",
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "label": "Series",
    "no_copy": 1,
-   "options": "YY-MM-.#####",
+   "options": ".YY.-.MM.-.#####",
    "print_hide": 1,
    "set_only_once": 1
   },

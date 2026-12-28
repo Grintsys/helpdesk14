@@ -156,7 +156,7 @@ class HDTicket(Document):
 		if self.meta.autoname == "naming_series:":
 			from frappe.model.naming import make_autoname
 
-			series = self.naming_series or "YY-MM-.#####"
+			series = self.naming_series or ".YY.-.MM.-.#####"
 			self.name = make_autoname(series, "HD Ticket", self)
 		return self.name
 
