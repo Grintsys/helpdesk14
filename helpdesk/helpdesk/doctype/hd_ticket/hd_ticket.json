@@ -18,6 +18,13 @@
   "ticket_type",
   "agent_group",
   "ticket_split_from",
+  "etiquetas_esfuerzo_section",
+  "tipo_servicio",
+  "peso_ticket",
+  "cb_etiquetas",
+  "horas_soporte",
+  "sb_tabla_etiquetas",
+  "etiqueta",
   "sb_details",
   "description",
   "template",
@@ -137,6 +144,50 @@
    "label": "Ticket Split From",
    "options": "HD Ticket",
    "read_only": 1
+  },
+  {
+   "fieldname": "etiquetas_esfuerzo_section",
+   "fieldtype": "Section Break",
+   "label": "Clasificación, Etiquetas y Esfuerzo"
+  },
+  {
+   "fieldname": "tipo_servicio",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tipo de Servicio",
+   "options": "Etiqueta"
+  },
+  {
+   "default": "1",
+   "fieldname": "peso_ticket",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Peso del Ticket",
+   "precision": "2"
+  },
+  {
+   "fieldname": "cb_etiquetas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "horas_soporte",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Horas de Soporte",
+   "precision": "2"
+  },
+  {
+   "fieldname": "sb_tabla_etiquetas",
+   "fieldtype": "Section Break",
+   "label": "Etiquetas (Empresa / Temas)"
+  },
+  {
+   "fieldname": "etiqueta",
+   "fieldtype": "Table",
+   "label": "Etiqueta",
+   "options": "HD Ticket Etiqueta"
   },
   {
    "collapsible": 1,
@@ -391,11 +442,11 @@
  "icon": "fa fa-issue",
  "idx": 61,
  "links": [],
- "modified": "2023-10-08 23:24:56.917977",
+ "modified": "2026-12-27 22:15:00.000000",
  "modified_by": "Administrator",
  "module": "Helpdesk",
  "name": "HD Ticket",
- "naming_rule": "Autoincrement",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
