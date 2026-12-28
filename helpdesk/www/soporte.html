@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ title }}</title>
+  {% if turnstile_site_key %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {% endif %}
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -332,6 +335,12 @@
           </div>
         </div>
 
+        {% if turnstile_site_key %}
+        <div class="field" style="display:flex;justify-content:center;margin:14px 0 18px;">
+          <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="light"></div>
+        </div>
+        {% endif %}
+
         <button id="submit-btn" type="submit" class="btn-primary">Enviar Ticket de Soporte</button>
       </form>
     </section>
@@ -352,6 +361,11 @@
           <label for="lookup_email">Correo electrónico registrado <span class="req">*</span></label>
           <input id="lookup_email" class="input" type="email" required placeholder="correo@empresa.com" />
         </div>
+        {% if turnstile_site_key %}
+        <div class="field" style="display:flex;justify-content:center;margin:12px 0 16px;">
+          <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="light"></div>
+        </div>
+        {% endif %}
         <button id="lookup-btn" type="submit" class="btn-primary">Enviar enlaces de mis tickets al correo</button>
       </form>
 
@@ -494,6 +508,7 @@
           screenshot_data: createFile.data,
           website_url: document.getElementById("website_url").value,
           form_loaded_at: FORM_LOADED_AT,
+          turnstile_token: (document.querySelector('#ticket-form input[name="cf-turnstile-response"]') || {}).value || "",
         });
 
         okBox.innerHTML =
@@ -510,6 +525,9 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "Enviar Ticket de Soporte";
+        if (window.turnstile) {
+          try { window.turnstile.reset(); } catch (_) {}
+        }
       }
     }
 
@@ -527,6 +545,7 @@
         const data = await callApi("helpdesk.api.public_portal.request_ticket_links", {
           email: document.getElementById("lookup_email").value,
           website_url: document.getElementById("lookup_website_url").value,
+          turnstile_token: (document.querySelector('#lookup-form input[name="cf-turnstile-response"]') || {}).value || "",
         });
         okBox.textContent = data.message;
         okBox.style.display = "block";
@@ -536,6 +555,9 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "Enviar enlaces de mis tickets al correo";
+        if (window.turnstile) {
+          try { window.turnstile.reset(); } catch (_) {}
+        }
       }
     }
 

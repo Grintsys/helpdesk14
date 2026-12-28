@@ -16,6 +16,7 @@ def get_context(context):
 		)
 	]
 	context.csrf_token = frappe.sessions.get_csrf_token()
+	context.turnstile_site_key = frappe.local.conf.get("turnstile_site_key") or ""
 	context.is_system_user = (
 		frappe.session.user != "Guest"
 		and frappe.db.get_value("User", frappe.session.user, "user_type") == "System User"

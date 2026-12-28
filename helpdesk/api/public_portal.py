@@ -78,6 +78,38 @@ def _check_honeypot(website_url: str = None, form_loaded_at=None):
 			pass
 
 
+def _verify_turnstile(turnstile_token: str = None):
+	"""Verify Cloudflare Turnstile token server-side when turnstile_secret_key is configured."""
+	if frappe.flags.in_test:
+		return
+	secret_key = (frappe.local.conf.get("turnstile_secret_key") or "").strip()
+	if not secret_key:
+		return
+	token = (turnstile_token or "").strip()
+	if not token:
+		frappe.throw(_("Por favor completa la verificación de seguridad antes de enviar."))
+
+	try:
+		import requests
+
+		resp = requests.post(
+			"https://challenges.cloudflare.com/turnstile/v0/siteverify",
+			data={
+				"secret": secret_key,
+				"response": token,
+				"remoteip": _client_ip(),
+			},
+			timeout=6,
+		)
+		result = resp.json()
+	except Exception:
+		frappe.log_error(title="Cloudflare Turnstile Verify Error", message=frappe.get_traceback())
+		frappe.throw(_("No se pudo validar la verificación de seguridad. Intenta nuevamente en unos segundos."))
+
+	if not result.get("success"):
+		frappe.throw(_("La verificación de seguridad expiró o no es válida. Por favor intenta nuevamente."))
+
+
 def _clean_tag(value: str) -> str:
 	cleaned = re.sub(r"[,;#<>\"']+", " ", (value or "").strip())
 	cleaned = re.sub(r"\s+", " ", cleaned).strip()
@@ -227,10 +259,12 @@ def submit_public_ticket(
 	screenshot_data: str = None,
 	website_url: str = None,
 	form_loaded_at=None,
+	turnstile_token: str = None,
 ):
-	"""Create an HD Ticket from the public support portal with rate limiting, honeypot, and strict validation."""
+	"""Create an HD Ticket from the public support portal with rate limiting, honeypot, Turnstile, and strict validation."""
 	_check_honeypot(website_url=website_url, form_loaded_at=form_loaded_at)
 	_enforce_rate_limit("submit_ticket", limit=5, window_seconds=3600)
+	_verify_turnstile(turnstile_token=turnstile_token)
 
 	full_name = (full_name or "").strip()
 	email = (email or "").strip().lower()
@@ -325,10 +359,11 @@ def submit_public_ticket(
 
 
 @frappe.whitelist(allow_guest=True)
-def request_ticket_links(email: str = None, website_url: str = None):
+def request_ticket_links(email: str = None, website_url: str = None, turnstile_token: str = None):
 	"""Send signed tracking links to the owner's email without exposing tickets on screen (anti-IDOR)."""
 	_check_honeypot(website_url=website_url)
 	_enforce_rate_limit("request_links", limit=5, window_seconds=900)
+	_verify_turnstile(turnstile_token=turnstile_token)
 
 	email = (email or "").strip().lower()
 	if not email or not validate_email_address(email):
