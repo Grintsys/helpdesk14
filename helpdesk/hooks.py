@@ -24,6 +24,13 @@ doc_events = {
 	"Assignment Rule": {
 		"on_trash": "helpdesk.overrides.on_assignment_rule_trash",
 	},
+	"HD Ticket": {
+		"after_insert": "helpdesk.helpdesk.hooks.ticket_automation.on_ticket_after_insert",
+		"on_update": "helpdesk.helpdesk.hooks.ticket_automation.on_ticket_on_update",
+	},
+	"Communication": {
+		"after_insert": "helpdesk.helpdesk.hooks.ticket_automation.on_communication_after_insert",
+	},
 }
 
 has_permission = {

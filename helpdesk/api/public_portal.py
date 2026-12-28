@@ -198,28 +198,9 @@ def submit_public_ticket(
 
 	tracking_token = get_ticket_tracking_token(doc)
 	base_url = (frappe.utils.get_url() or "").rstrip("/")
+	if base_url.startswith("http://leaf.grintsys.com"):
+		base_url = base_url.replace("http://", "https://", 1)
 	tracking_url = f"{base_url}/soporte?ticket={doc.name}&token={tracking_token}"
-
-	# Best-effort confirmation email (never blocks ticket creation if SMTP is not configured yet)
-	try:
-		if frappe.db.exists("Email Account", {"enable_outgoing": 1}):
-			frappe.sendmail(
-				recipients=[email],
-				subject=f"[GRINTSYS Soporte] Ticket #{doc.name} recibido: {subject}",
-				message=(
-					f"<p>Hola {escape_html(full_name)},</p>"
-					f"<p>Hemos recibido tu solicitud de soporte con el número <strong>#{doc.name}</strong>.</p>"
-					f"<p><strong>Empresa:</strong> {escape_html(company_name)}<br>"
-					f"<strong>Estado actual:</strong> Abierto</p>"
-					f'<p>Puedes consultar el estado y responder mensajes en cualquier momento desde:<br>'
-					f'<a href="{tracking_url}">{tracking_url}</a></p>'
-					"<p>Atentamente,<br><strong>Equipo de Soporte GRINTSYS</strong></p>"
-				),
-				reference_doctype="HD Ticket",
-				reference_name=str(doc.name),
-			)
-	except Exception:
-		frappe.log_error(title="Public Portal Email Confirmation Warning", message=frappe.get_traceback())
 
 	return {
 		"ticket_id": str(doc.name),
@@ -323,9 +304,6 @@ def reply_public_ticket(
 	if not _verify_ticket_access(doc, email=email, token=token):
 		frappe.throw(_("No tienes permiso para responder a este ticket."))
 
-	if doc.status == "Closed":
-		frappe.throw(_("Este ticket ya se encuentra cerrado. Por favor crea un nuevo ticket si necesitas más ayuda."))
-
 	safe_msg = escape_html(message).replace("\n", "<br>") if message else "<em>(Captura de pantalla adjunta)</em>"
 	if screenshot_data:
 		file_url = _save_screenshot(doc.name, screenshot_name, screenshot_data)
@@ -348,7 +326,7 @@ def reply_public_ticket(
 	)
 	comm.insert(ignore_permissions=True)
 
-	if doc.status in ("Replied", "Resolved"):
+	if doc.status in ("Replied", "Resolved", "Closed"):
 		frappe.db.set_value("HD Ticket", doc.name, "status", "Open")
 		doc.status = "Open"
 

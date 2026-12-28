@@ -590,7 +590,7 @@
         (t.ticket_type ? " · Tipo: " + t.ticket_type : "");
       document.getElementById("detail-description").innerHTML = t.description;
       renderMessages(t.messages);
-      document.getElementById("reply-form").classList.toggle("hidden", t.status === "Closed");
+      document.getElementById("reply-form").classList.remove("hidden");
       document.getElementById("ticket-detail-container").classList.remove("hidden");
     }
 
