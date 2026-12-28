@@ -15,6 +15,7 @@
   "status",
   "priority",
   "cb00",
+  "cliente_erp",
   "ticket_type",
   "agent_group",
   "ticket_split_from",
@@ -23,8 +24,6 @@
   "peso_ticket",
   "cb_etiquetas",
   "horas_soporte",
-  "sb_tabla_etiquetas",
-  "etiqueta",
   "sb_details",
   "description",
   "template",
@@ -127,6 +126,15 @@
    "fieldtype": "Column Break"
   },
   {
+   "bold": 1,
+   "fieldname": "cliente_erp",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Cliente (Facturación)",
+   "options": "Customer"
+  },
+  {
    "fieldname": "ticket_type",
    "fieldtype": "Link",
    "label": "Ticket Type",
@@ -179,17 +187,6 @@
    "precision": "2"
   },
   {
-   "fieldname": "sb_tabla_etiquetas",
-   "fieldtype": "Section Break",
-   "label": "Etiquetas (Empresa / Temas)"
-  },
-  {
-   "fieldname": "etiqueta",
-   "fieldtype": "Table",
-   "label": "Etiqueta",
-   "options": "HD Ticket Etiqueta"
-  },
-  {
    "collapsible": 1,
    "collapsible_depends_on": "eval:doc.status!=\"Closed\"",
    "fieldname": "sb_details",
@@ -208,6 +205,7 @@
   {
    "fieldname": "template",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Template",
    "options": "HD Ticket Template"
   },
@@ -215,6 +213,7 @@
    "collapsible": 1,
    "fieldname": "service_level_section",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "SLA Details"
   },
   {
@@ -276,6 +275,7 @@
    "collapsible": 1,
    "fieldname": "response",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Response Details"
   },
   {
@@ -305,6 +305,7 @@
    "collapsible": 1,
    "fieldname": "section_break_19",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Resolution Details"
   },
   {
@@ -368,6 +369,7 @@
    "collapsible": 1,
    "fieldname": "additional_info",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Reference",
    "options": "fa fa-pushpin",
    "read_only": 1
@@ -415,6 +417,7 @@
   {
    "fieldname": "customer_feedback_section",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Customer Feedback"
   },
   {
@@ -442,7 +445,7 @@
  "icon": "fa fa-issue",
  "idx": 61,
  "links": [],
- "modified": "2026-12-27 22:15:00.000000",
+ "modified": "2026-12-27 22:45:00.000000",
  "modified_by": "Administrator",
  "module": "Helpdesk",
  "name": "HD Ticket",

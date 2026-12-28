@@ -9,10 +9,5 @@ frappe.ui.form.on("HD Ticket", {
 				activo: 1,
 			},
 		}));
-		frm.set_query("etiqueta", "etiqueta", () => ({
-			filters: {
-				activo: 1,
-			},
-		}));
 	},
 });
