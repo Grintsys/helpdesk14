@@ -1,6 +1,6 @@
 {
 	"charts": [],
-	"content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h3\\\" style=\\\"\\\">HelpDesk GRINTSYS</span>\",\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tickets de Soporte\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Respuestas Predefinidas\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Base de Conocimiento\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Portal Público de Soporte\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Configuración de HelpDesk<br></span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Ticket Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Agent Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Helpdesk Reports\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Automation\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Channels\",\"col\":4}}]",
+	"content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h3\\\" style=\\\"\\\">HelpDesk GRINTSYS</span>\",\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tickets\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Respuestas Predefinidas\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Base de Conocimiento\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Portal Público de Soporte\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Configuración de HelpDesk<br></span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Ticket Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Agent Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Helpdesk Reports\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Automation\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Channels\",\"col\":4}}]",
 	"creation": "2022-09-17 11:48:26.825712",
 	"docstatus": 0,
 	"doctype": "Workspace",
@@ -181,7 +181,7 @@
 			"type": "Link"
 		}
 	],
-	"modified": "2026-12-27 18:15:00.000000",
+	"modified": "2026-12-27 21:50:00.000000",
 	"modified_by": "Administrator",
 	"module": "Helpdesk",
 	"name": "Helpdesk",
@@ -196,9 +196,9 @@
 			"color": "Orange",
 			"doc_view": "List",
 			"format": "{} Abiertos",
-			"label": "Tickets de Soporte",
+			"label": "Tickets",
 			"link_to": "HD Ticket",
-			"stats_filter": "{\"status\":[\"=\",\"Open\"]}",
+			"stats_filter": "{\"status\":\"Open\"}",
 			"type": "DocType"
 		},
 		{
