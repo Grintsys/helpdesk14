@@ -272,14 +272,18 @@
       <div id="create-success" class="alert alert-success"></div>
 
       <form id="ticket-form" onsubmit="submitTicket(event)">
+        <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+          <label for="website_url">Sitio web</label>
+          <input id="website_url" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="grid-2">
           <div class="field">
             <label for="full_name">Nombre completo <span class="req">*</span></label>
-            <input id="full_name" class="input" type="text" required placeholder="Ej. Juan Pérez" />
+            <input id="full_name" class="input" type="text" required maxlength="100" placeholder="Ej. Juan Pérez" />
           </div>
           <div class="field">
             <label for="company_name">Nombre de la empresa <span class="req">*</span></label>
-            <input id="company_name" class="input" type="text" required placeholder="Nombre de la empresa" />
+            <input id="company_name" class="input" type="text" required maxlength="120" placeholder="Nombre de la empresa" />
           </div>
         </div>
 
@@ -335,25 +339,21 @@
     <!-- PANEL CONSULTAR ESTADO -->
     <section id="panel-track" class="card hidden">
       <h2 class="section-title">Consultar Estado de Ticket</h2>
-      <p class="section-sub">Ingresa tu correo para ver todos tus tickets, o especifica también el número de ticket.</p>
+      <p class="section-sub">Por tu seguridad, ingresa tu correo y te enviaremos los enlaces privados de seguimiento a tu bandeja de entrada.</p>
 
       <div id="track-error" class="alert alert-error"></div>
+      <div id="track-success" class="alert alert-success"></div>
 
-      <form id="lookup-form" onsubmit="lookupTickets(event)">
-        <div class="grid-2">
-          <div class="field">
-            <label for="lookup_email">Correo electrónico <span class="req">*</span></label>
-            <input id="lookup_email" class="input" type="email" placeholder="correo@empresa.com" />
-          </div>
-          <div class="field">
-            <label for="lookup_ticket_id">Número de Ticket (opcional)</label>
-            <input id="lookup_ticket_id" class="input" type="text" placeholder="Ej. 15" />
-          </div>
+      <form id="lookup-form" onsubmit="requestTicketLinks(event)">
+        <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+          <input id="lookup_website_url" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <button id="lookup-btn" type="submit" class="btn-primary">Buscar Tickets</button>
+        <div class="field">
+          <label for="lookup_email">Correo electrónico registrado <span class="req">*</span></label>
+          <input id="lookup_email" class="input" type="email" required placeholder="correo@empresa.com" />
+        </div>
+        <button id="lookup-btn" type="submit" class="btn-primary">Enviar enlaces de mis tickets al correo</button>
       </form>
-
-      <div id="ticket-list-container" class="hidden"></div>
 
       <div id="ticket-detail-container" class="hidden" style="margin-top:24px;border-top:1px solid #e2e8f0;padding-top:20px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
@@ -392,6 +392,7 @@
 
   <script>
     const CSRF_TOKEN = "{{ csrf_token }}";
+    const FORM_LOADED_AT = Date.now();
     let createFile = { name: null, data: null };
     let replyFile = { name: null, data: null };
     let activeTicket = { id: null, email: null, token: null };
@@ -491,13 +492,15 @@
           description: document.getElementById("description").value,
           screenshot_name: createFile.name,
           screenshot_data: createFile.data,
+          website_url: document.getElementById("website_url").value,
+          form_loaded_at: FORM_LOADED_AT,
         });
 
         okBox.innerHTML =
-          "<strong>¡Ticket #" + data.ticket_id + " creado con éxito!</strong><br>" +
-          "Estado actual: <strong>" + data.status_label + "</strong>.<br>" +
+          "<strong>¡Ticket #" + esc(data.ticket_id) + " creado con éxito!</strong><br>" +
+          "Estado actual: <strong>" + esc(data.status_label) + "</strong>.<br>" +
           "Guarda tu enlace directo de seguimiento: " +
-          '<a href="' + data.tracking_url + '" style="color:#083244;font-weight:700;">Ver Ticket #' + data.ticket_id + "</a>";
+          '<a href="' + esc(data.tracking_url) + '" style="color:#083244;font-weight:700;">Ver Ticket #' + esc(data.ticket_id) + "</a>";
         okBox.style.display = "block";
         document.getElementById("ticket-form").reset();
         clearFile("create");
@@ -510,30 +513,49 @@
       }
     }
 
+    async function requestTicketLinks(ev) {
+      ev.preventDefault();
+      const errBox = document.getElementById("track-error");
+      const okBox = document.getElementById("track-success");
+      const btn = document.getElementById("lookup-btn");
+      errBox.style.display = "none";
+      okBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Enviando enlaces...";
+
+      try {
+        const data = await callApi("helpdesk.api.public_portal.request_ticket_links", {
+          email: document.getElementById("lookup_email").value,
+          website_url: document.getElementById("lookup_website_url").value,
+        });
+        okBox.textContent = data.message;
+        okBox.style.display = "block";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar enlaces de mis tickets al correo";
+      }
+    }
+
     async function lookupTickets(ev, overrideParams) {
       if (ev) ev.preventDefault();
       const errBox = document.getElementById("track-error");
-      const listBox = document.getElementById("ticket-list-container");
       const detailBox = document.getElementById("ticket-detail-container");
       errBox.style.display = "none";
-      listBox.classList.add("hidden");
       detailBox.classList.add("hidden");
 
-      const email = overrideParams?.email ?? document.getElementById("lookup_email").value;
-      const ticket_id = overrideParams?.ticket_id ?? document.getElementById("lookup_ticket_id").value;
-      const token = overrideParams?.token ?? "";
+      const ticket_id = overrideParams?.ticket_id || "";
+      const token = overrideParams?.token || "";
 
       try {
         const data = await callApi("helpdesk.api.public_portal.lookup_public_tickets", {
-          email,
           ticket_id,
           token,
         });
-
         if (data.mode === "detail") {
-          renderDetail(data.ticket, email);
-        } else {
-          renderList(data.tickets, email);
+          renderDetail(data.ticket);
         }
       } catch (err) {
         errBox.textContent = err.message;
@@ -541,44 +563,8 @@
       }
     }
 
-    function renderList(tickets, email) {
-      const listBox = document.getElementById("ticket-list-container");
-      if (!tickets || !tickets.length) {
-        listBox.innerHTML = '<p style="margin-top:16px;font-size:14px;color:#64748b;">No se encontraron tickets registrados con ese correo.</p>';
-        listBox.classList.remove("hidden");
-        return;
-      }
-      let html = '<div class="ticket-list">';
-      tickets.forEach((t) => {
-        html +=
-          '<div class="ticket-row" onclick="lookupTickets(null, {email:\'' +
-          email.replace(/'/g, "\\'") +
-          "', ticket_id:'" +
-          t.ticket_id +
-          "', token:'" +
-          t.tracking_token +
-          '\'})">' +
-          '<div><strong style="color:#083244;">#' +
-          esc(t.ticket_id) +
-          " · " +
-          esc(t.subject) +
-          '</strong><div style="font-size:12px;color:#64748b;margin-top:3px;">Creado: ' +
-          esc(t.creation.slice(0, 16)) +
-          (t.ticket_type ? " · " + esc(t.ticket_type) : "") +
-          "</div></div>" +
-          '<span class="badge badge-' +
-          esc(t.status) +
-          '">' +
-          esc(t.status_label) +
-          "</span></div>";
-      });
-      html += "</div>";
-      listBox.innerHTML = html;
-      listBox.classList.remove("hidden");
-    }
-
-    function renderDetail(t, email) {
-      activeTicket = { id: t.ticket_id, email: email || "", token: t.tracking_token };
+    function renderDetail(t) {
+      activeTicket = { id: t.ticket_id, token: t.tracking_token };
       document.getElementById("detail-id").textContent = "TICKET #" + t.ticket_id;
       document.getElementById("detail-subject").textContent = t.subject;
       const st = document.getElementById("detail-status");
@@ -606,9 +592,9 @@
             '<div class="msg ' +
             (m.is_client ? "msg-client" : "msg-agent") +
             '"><div class="msg-meta"><strong>' +
-            m.sender +
+            esc(m.sender) +
             "</strong><span>" +
-            m.creation.slice(0, 16) +
+            esc(m.creation.slice(0, 16)) +
             "</span></div><div>" +
             m.content +
             "</div></div>"
@@ -627,7 +613,6 @@
       try {
         const data = await callApi("helpdesk.api.public_portal.reply_public_ticket", {
           ticket_id: activeTicket.id,
-          email: activeTicket.email,
           token: activeTicket.token,
           message: document.getElementById("reply_message").value,
           screenshot_name: replyFile.name,
@@ -655,7 +640,6 @@
       const tok = params.get("token");
       if (t && tok) {
         switchTab("track");
-        document.getElementById("lookup_ticket_id").value = t;
         lookupTickets(null, { ticket_id: t, token: tok });
       }
     })();
