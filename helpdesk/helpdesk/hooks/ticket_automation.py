@@ -43,8 +43,10 @@ def _render_email_card(title: str, badge: str, body_html: str, tracking_url: str
 		'background:#083244;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;">'
 		f"Ver estado del Ticket #{escape_html(str(ticket_id))}</a>"
 		"</div>"
-		'<div style="font-size:12.5px;color:#64748b;">'
-		"También puedes responder directamente a este correo y tu mensaje se agregará automáticamente al ticket."
+		'<div style="margin-top:16px;padding:10px 14px;background:#fef3c7;border:1px solid #fde68a;'
+		'border-radius:8px;font-size:12.5px;color:#92400e;">'
+		"<strong>Aviso:</strong> Este correo es solo informativo, por favor no responda a este correo. "
+		"Para dar seguimiento o agregar respuestas, utilice únicamente el portal de soporte."
 		"</div>"
 		"</div>"
 		'<div style="padding:14px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">'
@@ -128,8 +130,8 @@ def on_ticket_on_update(doc, method=None):
 	body = (
 		f"<p>Te informamos que tu ticket <strong>#{escape_html(str(doc.name))}</strong> "
 		f"({escape_html(doc.subject or '')}) ha cambiado al estado <strong>{escape_html(status_es)}</strong>.</p>"
-		"<p>Si el inconveniente persiste o necesitas apoyo adicional, simplemente <strong>responde a este correo</strong> "
-		"o escribe desde el enlace de seguimiento y tu ticket se reabrirá automáticamente.</p>"
+		"<p>Si el inconveniente persiste o necesitas apoyo adicional, ingresa al enlace del portal de soporte "
+		"y envía una respuesta para reabrir tu ticket automáticamente.</p>"
 	)
 	html = _render_email_card(
 		title=f"Actualización de Ticket #{doc.name}",

@@ -345,15 +345,16 @@
       </form>
     </section>
 
-    <!-- PANEL CONSULTAR ESTADO -->
+    <!-- PANEL CONSULTAR ESTADO (OTP + BANDEJA FILTRADA) -->
     <section id="panel-track" class="card hidden">
-      <h2 class="section-title">Consultar Estado de Ticket</h2>
-      <p class="section-sub">Por tu seguridad, ingresa tu correo y te enviaremos los enlaces privados de seguimiento a tu bandeja de entrada.</p>
+      <h2 class="section-title">Consultar mis Tickets</h2>
+      <p class="section-sub">Verifica tu correo con un código de 6 dígitos para ver y gestionar tus tickets (y los de tus empresas autorizadas).</p>
 
       <div id="track-error" class="alert alert-error"></div>
       <div id="track-success" class="alert alert-success"></div>
 
-      <form id="lookup-form" onsubmit="requestTicketLinks(event)">
+      <!-- Paso 1: Pedir OTP -->
+      <form id="lookup-form" onsubmit="requestOtp(event)">
         <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
           <input id="lookup_website_url" type="text" tabindex="-1" autocomplete="off" />
         </div>
@@ -366,8 +367,49 @@
           <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="light"></div>
         </div>
         {% endif %}
-        <button id="lookup-btn" type="submit" class="btn-primary">Enviar enlaces de mis tickets al correo</button>
+        <button id="lookup-btn" type="submit" class="btn-primary">Enviar código de verificación (6 dígitos)</button>
       </form>
+
+      <!-- Paso 2: Verificar OTP -->
+      <form id="otp-form" class="hidden" onsubmit="verifyOtp(event)" style="margin-top:18px;padding-top:18px;border-top:1px solid #e2e8f0;">
+        <div class="field">
+          <label for="otp_code">Código de verificación de 6 dígitos <span class="req">*</span></label>
+          <input id="otp_code" class="input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000" style="font-size:22px;letter-spacing:8px;text-align:center;font-weight:700;" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="otp-btn" type="submit" class="btn-primary" style="flex:1;">Verificar y Ver mis Tickets</button>
+          <button type="button" class="btn-secondary" onclick="resetOtpFlow()">Cambiar correo</button>
+        </div>
+      </form>
+
+      <!-- Paso 3: Bandeja autenticada por sesión temporal (30 min) -->
+      <div id="portal-inbox" class="hidden" style="margin-top:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #e2e8f0;margin-bottom:14px;">
+          <div style="font-size:13px;color:#334155;">
+            Sesión verificada: <strong id="inbox-email" style="color:#083244;"></strong>
+          </div>
+          <button type="button" class="btn-secondary" onclick="logoutPortalSession()">Cerrar consulta</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <button type="button" id="pill-active" class="btn-secondary" style="background:#083244;color:#fff;border-color:#083244;" onclick="setInboxStatus('active')">Activos (<span id="cnt-active">0</span>)</button>
+          <button type="button" id="pill-resolved" class="btn-secondary" onclick="setInboxStatus('resolved')">Resueltos / Cerrados (<span id="cnt-resolved">0</span>)</button>
+          <button type="button" id="pill-all" class="btn-secondary" onclick="setInboxStatus('all')">Todos (<span id="cnt-all">0</span>)</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div id="customer-filter-wrap" class="field hidden" style="margin-bottom:0;">
+            <label for="inbox-customer">Filtrar por Empresa</label>
+            <select id="inbox-customer" class="select" onchange="refreshPortalInbox()"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="inbox-search">Buscar ticket</label>
+            <input id="inbox-search" class="input" type="text" placeholder="Número de ticket o asunto..." oninput="debouncedInboxSearch()" />
+          </div>
+        </div>
+
+        <div id="ticket-list-container"></div>
+      </div>
 
       <div id="ticket-detail-container" class="hidden" style="margin-top:24px;border-top:1px solid #e2e8f0;padding-top:20px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
@@ -409,7 +451,9 @@
     const FORM_LOADED_AT = Date.now();
     let createFile = { name: null, data: null };
     let replyFile = { name: null, data: null };
-    let activeTicket = { id: null, email: null, token: null };
+    let activeTicket = { id: null, token: null };
+    let portalSession = { token: null, email: null, status: "active", customers: [] };
+    let searchTimer = null;
 
     function esc(str) {
       return String(str || "")
@@ -531,7 +575,7 @@
       }
     }
 
-    async function requestTicketLinks(ev) {
+    async function requestOtp(ev) {
       ev.preventDefault();
       const errBox = document.getElementById("track-error");
       const okBox = document.getElementById("track-success");
@@ -539,26 +583,172 @@
       errBox.style.display = "none";
       okBox.style.display = "none";
       btn.disabled = true;
-      btn.textContent = "Enviando enlaces...";
+      btn.textContent = "Enviando código...";
 
       try {
-        const data = await callApi("helpdesk.api.public_portal.request_ticket_links", {
-          email: document.getElementById("lookup_email").value,
+        const emailVal = document.getElementById("lookup_email").value.trim();
+        const data = await callApi("helpdesk.api.public_portal.request_portal_otp", {
+          email: emailVal,
           website_url: document.getElementById("lookup_website_url").value,
           turnstile_token: (document.querySelector('#lookup-form input[name="cf-turnstile-response"]') || {}).value || "",
         });
+        portalSession.email = emailVal;
         okBox.textContent = data.message;
         okBox.style.display = "block";
+        document.getElementById("otp-form").classList.remove("hidden");
+        document.getElementById("otp_code").focus();
       } catch (err) {
         errBox.textContent = err.message;
         errBox.style.display = "block";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Enviar enlaces de mis tickets al correo";
+        btn.textContent = "Enviar código de verificación (6 dígitos)";
         if (window.turnstile) {
           try { window.turnstile.reset(); } catch (_) {}
         }
       }
+    }
+
+    async function verifyOtp(ev) {
+      ev.preventDefault();
+      const errBox = document.getElementById("track-error");
+      const okBox = document.getElementById("track-success");
+      const btn = document.getElementById("otp-btn");
+      errBox.style.display = "none";
+      okBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const emailVal = portalSession.email || document.getElementById("lookup_email").value.trim();
+        const data = await callApi("helpdesk.api.public_portal.verify_portal_otp", {
+          email: emailVal,
+          otp_code: document.getElementById("otp_code").value.trim(),
+        });
+        portalSession.token = data.session_token;
+        portalSession.email = data.email;
+        portalSession.status = "active";
+        portalSession.customers = data.authorized_customers || [];
+
+        document.getElementById("lookup-form").classList.add("hidden");
+        document.getElementById("otp-form").classList.add("hidden");
+        document.getElementById("portal-inbox").classList.remove("hidden");
+        document.getElementById("inbox-email").textContent = data.email;
+        populateCustomerFilter(portalSession.customers);
+        renderInboxData(data);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verificar y Ver mis Tickets";
+      }
+    }
+
+    function populateCustomerFilter(customers) {
+      const wrap = document.getElementById("customer-filter-wrap");
+      const sel = document.getElementById("inbox-customer");
+      if (!customers || !customers.length) {
+        wrap.classList.add("hidden");
+        sel.innerHTML = "";
+        return;
+      }
+      sel.innerHTML =
+        '<option value="">Todas mis empresas (' + customers.length + ")</option>" +
+        customers.map((c) => '<option value="' + esc(c) + '">' + esc(c) + "</option>").join("");
+      wrap.classList.remove("hidden");
+    }
+
+    function setInboxStatus(st) {
+      portalSession.status = st;
+      ["active", "resolved", "all"].forEach((k) => {
+        const b = document.getElementById("pill-" + k);
+        const isOn = k === st;
+        b.style.background = isOn ? "#083244" : "#ffffff";
+        b.style.color = isOn ? "#ffffff" : "#334155";
+        b.style.borderColor = isOn ? "#083244" : "#cbd5e1";
+      });
+      refreshPortalInbox();
+    }
+
+    function debouncedInboxSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(refreshPortalInbox, 250);
+    }
+
+    async function refreshPortalInbox() {
+      if (!portalSession.token) return;
+      const errBox = document.getElementById("track-error");
+      errBox.style.display = "none";
+      try {
+        const data = await callApi("helpdesk.api.public_portal.list_portal_tickets", {
+          session_token: portalSession.token,
+          status_filter: portalSession.status,
+          customer_filter: (document.getElementById("inbox-customer") || {}).value || "",
+          search: (document.getElementById("inbox-search") || {}).value || "",
+        });
+        renderInboxData(data);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      }
+    }
+
+    function renderInboxData(data) {
+      if (data.counts) {
+        document.getElementById("cnt-active").textContent = data.counts.active || 0;
+        document.getElementById("cnt-resolved").textContent = data.counts.resolved || 0;
+        document.getElementById("cnt-all").textContent = data.counts.all || 0;
+      }
+      const listBox = document.getElementById("ticket-list-container");
+      const tickets = data.tickets || [];
+      if (!tickets.length) {
+        listBox.innerHTML = '<p style="margin-top:12px;font-size:14px;color:#64748b;">No hay tickets en esta categoría.</p>';
+        return;
+      }
+      listBox.innerHTML =
+        '<div class="ticket-list">' +
+        tickets
+          .map(
+            (t) =>
+              '<div class="ticket-row" onclick="lookupTickets(null, {ticket_id:\'' +
+              esc(t.ticket_id) +
+              "', token:'" +
+              esc(t.tracking_token) +
+              '\'})">' +
+              '<div><strong style="color:#083244;">#' +
+              esc(t.ticket_id) +
+              " · " +
+              esc(t.subject) +
+              '</strong><div style="font-size:12px;color:#64748b;margin-top:3px;">' +
+              (t.cliente_erp ? "<strong>" + esc(t.cliente_erp) + "</strong> · " : "") +
+              "Actualizado: " +
+              esc(t.modified) +
+              (t.ticket_type ? " · " + esc(t.ticket_type) : "") +
+              "</div></div>" +
+              '<span class="badge badge-' +
+              esc(t.status) +
+              '">' +
+              esc(t.status_label) +
+              "</span></div>"
+          )
+          .join("") +
+        "</div>";
+    }
+
+    function resetOtpFlow() {
+      document.getElementById("otp-form").classList.add("hidden");
+      document.getElementById("otp_code").value = "";
+      document.getElementById("track-success").style.display = "none";
+    }
+
+    function logoutPortalSession() {
+      portalSession = { token: null, email: null, status: "active", customers: [] };
+      document.getElementById("portal-inbox").classList.add("hidden");
+      document.getElementById("ticket-detail-container").classList.add("hidden");
+      document.getElementById("lookup-form").classList.remove("hidden");
+      document.getElementById("otp-form").classList.add("hidden");
+      document.getElementById("otp_code").value = "";
     }
 
     async function lookupTickets(ev, overrideParams) {
@@ -575,9 +765,11 @@
         const data = await callApi("helpdesk.api.public_portal.lookup_public_tickets", {
           ticket_id,
           token,
+          session_token: portalSession.token || "",
         });
         if (data.mode === "detail") {
           renderDetail(data.ticket);
+          detailBox.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       } catch (err) {
         errBox.textContent = err.message;
@@ -636,6 +828,7 @@
         const data = await callApi("helpdesk.api.public_portal.reply_public_ticket", {
           ticket_id: activeTicket.id,
           token: activeTicket.token,
+          session_token: portalSession.token || "",
           message: document.getElementById("reply_message").value,
           screenshot_name: replyFile.name,
           screenshot_data: replyFile.data,
